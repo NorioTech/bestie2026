@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Bestie 💗</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ffe0ed, #eadfff, #fff0f5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+    color: #50364f;
+}
+
+.card {
+    background: rgba(255,255,255,0.85);
+    width: 100%;
+    max-width: 430px;
+    padding: 35px 25px;
+    border-radius: 28px;
+    text-align: center;
+    box-shadow: 0 15px 50px rgba(180,100,160,0.18);
+    position: relative;
+    z-index: 2;
+}
+
+.heart {
+    font-size: 55px;
+    animation: heartbeat 1.3s infinite;
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.2); }
+}
+
+h1 {
+    color: #e65c98;
+    margin: 15px 0;
+    font-size: 29px;
+}
+
+.subtitle {
+    color: #96718e;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.message {
+    background: #fff0f7;
+    border-radius: 18px;
+    padding: 22px;
+    line-height: 1.8;
+    font-size: 15px;
+    margin-bottom: 22px;
+}
+
+button {
+    border: none;
+    padding: 14px 20px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 7px 3px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+}
+
+.surprise {
+    background: #e75c9b;
+    color: white;
+}
+
+.gift {
+    background: #eee1ff;
+    color: #8554a8;
+}
+
+.whatsapp {
+    background: #25d366;
+    color: white;
+}
+
+.hidden {
+    display: none;
+    background: #fff5fa;
+    padding: 20px;
+    border-radius: 18px;
+    margin-top: 20px;
+    line-height: 1.8;
+    animation: appear 0.5s;
+}
+
+@keyframes appear {
+    from {opacity: 0; transform: translateY(15px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.footer {
+    margin-top: 25px;
+    font-size: 12px;
+    color: #b18aa9;
+}
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    animation: floatUp 7s linear infinite;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="heart">💗</div>
+
+    <h1>Hey, Bestie! 🥹</h1>
+
+    <p class="subtitle">A little something just for you...</p>
+
+    <div class="message">
+        I just wanted to remind you that you're one of
+        the most special people in my life. 💕
+        <br><br>
+        Thank you for being yourself, for the laughs,
+        the random conversations, the crazy moments
+        and all the memories.
+        <br><br>
+        No matter what happens, I hope you always
+        remember that you have someone who appreciates
+        you. You're not just a friend, you're my bestie! 🫶
+    </div>
+
+    <button class="surprise" onclick="showSurprise()">
+        Open your surprise 💌
+    </button>
+
+    <button class="gift" onclick="openGift()">
+        Open your gift 🎁
+    </button>
+
+    <div class="hidden" id="surprise">
+        🥹💗 YOU ARE A WHOLE BLESSING!
+
+        <br><br>
+        Never let anyone make you feel less than
+        amazing. Keep smiling, keep shining and
+        never change who you are.
+
+        <br><br>
+        BESTIE FOREVER! ♾️
+    </div>
+
+    <div class="hidden" id="gift">
+        🎁 Surprise!!
+
+        <br><br>
+        Your gift is unlimited friendship,
+        unlimited laughter, endless memories
+        and one person who will always cheer you on! 💐
+
+        <br><br>
+        Sending you the biggest virtual hug! 🫂
+    </div>
+
+    <div class="footer">
+        Made with 💗 just for you.
+    </div>
+
+</div>
+
+<script>
+function showSurprise() {
+    document.getElementById("surprise").style.display = "block";
+}
+
+function openGift() {
+    document.getElementById("gift").style.display = "block";
+}
+
+function sendMessage() {
+    const message = encodeURIComponent(
+        "Awww 🥹💗 I opened your surprise! Thank you bestie!"
+    );
+
+    window.open("https://wa.me/?text=" + message, "_blank");
+}
+
+// Floating hearts
+const emojis = ["💗", "💕", "💖", "🌸", "✨", "🦋"];
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "floating";
+    heart.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 10000);
+}
+
+setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
